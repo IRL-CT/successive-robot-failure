@@ -59,22 +59,29 @@ def train_early_fusion(df, config):
     sequence_length = config.sequence_length
     use_pca = config.use_pca
 
-    if use_pca == True:
-        splits = create_data_splits_pca(
-        df,
-        fold_no=0,
-        num_folds=5,
-        seed_value=42,
-        sequence_length=sequence_length
-        )
-    else:
-        splits = create_data_splits(
+    splits = create_data_splits(
             df,
             fold_no=0,
             num_folds=5,
             seed_value=42,
-            sequence_length=sequence_length
-        )
+            sequence_length=sequence_length)
+
+    # if use_pca == True:
+    #     splits = create_data_splits_pca(
+    #     df,
+    #     fold_no=0,
+    #     num_folds=5,
+    #     seed_value=42,
+    #     sequence_length=sequence_length
+    #     )
+    # else:
+    #     splits = create_data_splits(
+    #         df,
+    #         fold_no=0,
+    #         num_folds=5,
+    #         seed_value=42,
+    #         sequence_length=sequence_length
+    #     )
 
     if splits is None:
         return
@@ -441,124 +448,138 @@ def train():
     random.seed(seed_value)
     tf.random.set_seed(seed_value)
     
+    use_stats = config.use_stats
     use_pca = config.use_pca
     use_norm = config.use_norm
     fusion_type = config.fusion_type
     modality = config.modality
 
-    df = pd.read_csv("../preprocessing/merged_features/all_participants_merged_correct.csv")
-    df_norm = pd.read_csv("../preprocessing/merged_features/all_participants_merged_correct_normalized.csv")
-    df_norm_pca = pd.read_csv("../preprocessing/merged_features/all_participants_merged_correct_normalized_principal.csv")
+    df = pd.read_csv("../../preprocessing/merged_features/all_participants_merged_correct.csv")
+    df_norm = pd.read_csv("../../preprocessing/merged_features/all_participants_merged_correct_normalized.csv")
+    df_norm_pca = pd.read_csv("../../preprocessing/merged_features/all_participants_merged_correct_normalized_principal.csv")
 
-    df_pose = pd.read_csv("../preprocessing/individual_features/all_participants_pose_features.csv")
-    df_pose_norm = pd.read_csv("../preprocessing/individual_features/all_participants_pose_features_norm.csv")
-    df_pose_norm_pca = pd.read_csv("../preprocessing/individual_features/all_participants_pose_features_norm_pca.csv")
+    df_stats = pd.read_csv("../../preprocessing/stats_features/all_participants_merged_correct_stats.csv")
+    df_norm_stats = pd.read_csv("../../preprocessing/stats_features/all_participants_merged_correct_normalized_stats.csv")
+    df_norm_pca_stats = pd.read_csv("../../preprocessing/stats_features/all_participants_merged_correct_normalized_principal_stats.csv")
 
-    df_facial = pd.read_csv("../preprocessing/individual_features/all_participants_facial_features.csv")
-    df_facial_norm = pd.read_csv("../preprocessing/individual_features/all_participants_facial_features_norm.csv")
-    df_facial_norm_pca = pd.read_csv("../preprocessing/individual_features/all_participants_facial_features_norm_pca.csv")
+    df_pose = pd.read_csv("../../preprocessing/individual_features/all_participants_pose_features.csv")
+    df_pose_norm = pd.read_csv("../../preprocessing/individual_features/all_participants_pose_features_norm.csv")
+    df_pose_norm_pca = pd.read_csv("../../preprocessing/individual_features/all_participants_pose_features_norm_pca.csv")
 
-    df_audio = pd.read_csv("../preprocessing/individual_features/all_participants_audio_features.csv")
-    df_audio_norm = pd.read_csv("../preprocessing/individual_features/all_participants_audio_features_norm.csv")
-    df_audio_norm_pca = pd.read_csv("../preprocessing/individual_features/all_participants_audio_features_norm_pca.csv")
+    df_facial = pd.read_csv("../../preprocessing/individual_features/all_participants_facial_features.csv")
+    df_facial_norm = pd.read_csv("../../preprocessing/individual_features/all_participants_facial_features_norm.csv")
+    df_facial_norm_pca = pd.read_csv("../../preprocessing/individual_features/all_participants_facial_features_norm_pca.csv")
 
-    df_pose_facial = pd.read_csv("../preprocessing/semi_merged_features/all_participants_pose_facial_features.csv")
-    df_pose_facial_norm = pd.read_csv("../preprocessing/semi_merged_features/all_participants_pose_facial_features_norm.csv")
-    df_pose_facial_norm_pca = pd.read_csv("../preprocessing/semi_merged_features/all_participants_pose_facial_features_norm_pca.csv")
+    df_audio = pd.read_csv("../../preprocessing/individual_features/all_participants_audio_features.csv")
+    df_audio_norm = pd.read_csv("../../preprocessing/individual_features/all_participants_audio_features_norm.csv")
+    df_audio_norm_pca = pd.read_csv("../../preprocessing/individual_features/all_participants_audio_features_norm_pca.csv")
 
-    df_pose_audio = pd.read_csv("../preprocessing/semi_merged_features/all_participants_pose_audio_features.csv")
-    df_pose_audio_norm = pd.read_csv("../preprocessing/semi_merged_features/all_participants_pose_audio_features_norm.csv")
-    df_pose_audio_norm_pca = pd.read_csv("../preprocessing/semi_merged_features/all_participants_pose_audio_features_norm_pca.csv")
+    df_pose_facial = pd.read_csv("../../preprocessing/semi_merged_features/all_participants_pose_facial_features.csv")
+    df_pose_facial_norm = pd.read_csv("../../preprocessing/semi_merged_features/all_participants_pose_facial_features_norm.csv")
+    df_pose_facial_norm_pca = pd.read_csv("../../preprocessing/semi_merged_features/all_participants_pose_facial_features_norm_pca.csv")
 
-    df_facial_audio = pd.read_csv("../preprocessing/semi_merged_features/all_participants_facial_audio_features.csv")
-    df_facial_audio_norm = pd.read_csv("../preprocessing/semi_merged_features/all_participants_facial_audio_features_norm.csv")
-    df_facial_audio_norm_pca = pd.read_csv("../preprocessing/semi_merged_features/all_participants_facial_audio_features_norm_pca.csv")
+    df_pose_audio = pd.read_csv("../../preprocessing/semi_merged_features/all_participants_pose_audio_features.csv")
+    df_pose_audio_norm = pd.read_csv("../../preprocessing/semi_merged_features/all_participants_pose_audio_features_norm.csv")
+    df_pose_audio_norm_pca = pd.read_csv("../../preprocessing/semi_merged_features/all_participants_pose_audio_features_norm_pca.csv")
 
-    if modality == "combined":
+    df_facial_audio = pd.read_csv("../../preprocessing/semi_merged_features/all_participants_facial_audio_features.csv")
+    df_facial_audio_norm = pd.read_csv("../../preprocessing/semi_merged_features/all_participants_facial_audio_features_norm.csv")
+    df_facial_audio_norm_pca = pd.read_csv("../../preprocessing/semi_merged_features/all_participants_facial_audio_features_norm_pca.csv")
+
+    if use_stats:
         if use_norm:
             if use_pca:
-                if fusion_type == 'early':
-                    train_early_fusion(df_norm_pca, config)
+                train_early_fusion(df_norm_pca_stats, config)
+            else:
+                train_early_fusion(df_norm_stats, config)
+        else:
+            train_early_fusion(df_stats, config)
+    else:
+        if modality == "combined":
+            if use_norm:
+                if use_pca:
+                    if fusion_type == 'early':
+                        train_early_fusion(df_norm_pca, config)
 
-                elif fusion_type == 'intermediate':
-                    train_intermediate_fusion(df_pose_norm_pca, df_facial_norm_pca, df_audio_norm_pca, config)
+                    elif fusion_type == 'intermediate':
+                        train_intermediate_fusion(df_pose_norm_pca, df_facial_norm_pca, df_audio_norm_pca, config)
 
-                elif fusion_type == 'late':
-                    train_late_fusion(df_pose_norm_pca, df_facial_norm_pca, df_audio_norm_pca, config)
+                    elif fusion_type == 'late':
+                        train_late_fusion(df_pose_norm_pca, df_facial_norm_pca, df_audio_norm_pca, config)
+
+                else:
+                    if fusion_type == 'early':
+                        train_early_fusion(df_norm, config)
+
+                    elif fusion_type == 'intermediate':
+                        train_intermediate_fusion(df_pose_norm, df_facial_norm, df_audio_norm, config)
+
+                    elif fusion_type == 'late':
+                        train_late_fusion(df_pose_norm, df_facial_norm, df_audio_norm, config)
 
             else:
                 if fusion_type == 'early':
-                    train_early_fusion(df_norm, config)
+                    train_early_fusion(df, config)
 
                 elif fusion_type == 'intermediate':
-                    train_intermediate_fusion(df_pose_norm, df_facial_norm, df_audio_norm, config)
+                    train_intermediate_fusion(df_pose, df_facial, df_audio, config)
 
                 elif fusion_type == 'late':
-                    train_late_fusion(df_pose_norm, df_facial_norm, df_audio_norm, config)
+                    train_late_fusion(df_pose, df_facial, df_audio, config)
 
-        else:
-            if fusion_type == 'early':
-                train_early_fusion(df, config)
-
-            elif fusion_type == 'intermediate':
-                train_intermediate_fusion(df_pose, df_facial, df_audio, config)
-
-            elif fusion_type == 'late':
-                train_late_fusion(df_pose, df_facial, df_audio, config)
-
-    elif modality == "pose":
-        if use_norm:
-            if use_pca:
-                train_single_modality_model(df_pose_norm_pca, config)
+        elif modality == "pose":
+            if use_norm:
+                if use_pca:
+                    train_single_modality_model(df_pose_norm_pca, config)
+                else:
+                    train_single_modality_model(df_pose_norm, config)
             else:
-                train_single_modality_model(df_pose_norm, config)
-        else:
-            train_single_modality_model(df_pose, config)
+                train_single_modality_model(df_pose, config)
 
-    elif modality == "facial":
-        if use_norm:
-            if use_pca:
-                train_single_modality_model(df_facial_norm_pca, config)
+        elif modality == "facial":
+            if use_norm:
+                if use_pca:
+                    train_single_modality_model(df_facial_norm_pca, config)
+                else:
+                    train_single_modality_model(df_facial_norm, config)
             else:
-                train_single_modality_model(df_facial_norm, config)
-        else:
-            train_single_modality_model(df_facial, config)
+                train_single_modality_model(df_facial, config)
 
-    elif modality == "audio":
-        if use_norm:
-            if use_pca:
-                train_single_modality_model(df_audio_norm_pca, config)
+        elif modality == "audio":
+            if use_norm:
+                if use_pca:
+                    train_single_modality_model(df_audio_norm_pca, config)
+                else:
+                    train_single_modality_model(df_audio_norm, config)
             else:
-                train_single_modality_model(df_audio_norm, config)
-        else:
-            train_single_modality_model(df_audio, config)
+                train_single_modality_model(df_audio, config)
 
-    elif modality == "pose_facial":
-        if use_norm:
-            if use_pca:
-                train_single_modality_model(df_pose_facial_norm_pca, config)
+        elif modality == "pose_facial":
+            if use_norm:
+                if use_pca:
+                    train_single_modality_model(df_pose_facial_norm_pca, config)
+                else:
+                    train_single_modality_model(df_pose_facial_norm, config)
             else:
-                train_single_modality_model(df_pose_facial_norm, config)
-        else:
-            train_single_modality_model(df_pose_facial, config)
+                train_single_modality_model(df_pose_facial, config)
 
-    elif modality == "pose_audio":
-        if use_norm:
-            if use_pca:
-                train_single_modality_model(df_pose_audio_norm_pca, config)
+        elif modality == "pose_audio":
+            if use_norm:
+                if use_pca:
+                    train_single_modality_model(df_pose_audio_norm_pca, config)
+                else:
+                    train_single_modality_model(df_pose_audio_norm, config)
             else:
-                train_single_modality_model(df_pose_audio_norm, config)
-        else:
-            train_single_modality_model(df_pose_audio, config)
+                train_single_modality_model(df_pose_audio, config)
 
-    elif modality == "facial_audio":
-        if use_norm:
-            if use_pca:
-                train_single_modality_model(df_facial_audio_norm_pca, config)
+        elif modality == "facial_audio":
+            if use_norm:
+                if use_pca:
+                    train_single_modality_model(df_facial_audio_norm_pca, config)
+                else:
+                    train_single_modality_model(df_facial_audio_norm, config)
             else:
-                train_single_modality_model(df_facial_audio_norm, config)
-        else:
-            train_single_modality_model(df_facial_audio, config)
+                train_single_modality_model(df_facial_audio, config)
 
 def main():
     
@@ -566,6 +587,7 @@ def main():
         'method': 'random',
         'name': 'gru_all_v0',
         'parameters': {
+            'use_stats' : {'values' : [True, False]},
             'use_pca': {'values': [True, False]},
             'use_norm' : {'values' : [True, False]},
             'use_bidirectional': {'values': [True, False]},

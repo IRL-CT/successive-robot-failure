@@ -4,39 +4,39 @@ import pandas as pd
 import random
 from sklearn.model_selection import KFold
 from keras.models import Sequential, Model
-from keras.layers import GRU, Dense, Dropout, BatchNormalization, Input, Bidirectional, concatenate
+from keras.layers import LSTM, Dense, Dropout, BatchNormalization, Input, Bidirectional, concatenate
 from keras.callbacks import ModelCheckpoint
 from keras.regularizers import l1_l2, l1, l2
 from keras.utils import to_categorical
 import tensorflow as tf
-from create_data_splits import create_multiclass_data_splits, create_data_splits_pca
+from create_data_splits import create_data_splits, create_data_splits_pca
 from get_metrics import get_test_metrics
-from gru_single_modality import train_single_modality_model
+from lstm_single_modality import train_single_modality_model
 
-def build_early_late_model(sequence_length, input_shape, num_gru_layers, gru_units, activation, use_bidirectional, dropout, reg):
+def build_early_late_model(sequence_length, input_shape, num_lstm_layers, lstm_units, activation, use_bidirectional, dropout, reg):
     model = Sequential()
     model.add(Input(shape=(sequence_length, input_shape)))
 
-    if num_gru_layers == 1:
+    if num_lstm_layers == 1:
         if use_bidirectional:
-            model.add(Bidirectional(GRU(gru_units, activation=activation, kernel_regularizer=reg)))
+            model.add(Bidirectional(LSTM(lstm_units, activation=activation, kernel_regularizer=reg)))
         else:
-            model.add(GRU(gru_units, activation=activation, kernel_regularizer=reg))
+            model.add(LSTM(lstm_units, activation=activation, kernel_regularizer=reg))
         model.add(Dropout(dropout))
         model.add(BatchNormalization())
     else:
-        for _ in range(num_gru_layers - 1):
+        for _ in range(num_lstm_layers - 1):
             if use_bidirectional:
-                model.add(Bidirectional(GRU(gru_units, return_sequences=True, activation=activation, kernel_regularizer=reg)))
+                model.add(Bidirectional(LSTM(lstm_units, return_sequences=True, activation=activation, kernel_regularizer=reg)))
             else:
-                model.add(GRU(gru_units, return_sequences=True, activation=activation, kernel_regularizer=reg))
+                model.add(LSTM(lstm_units, return_sequences=True, activation=activation, kernel_regularizer=reg))
             model.add(Dropout(dropout))
             model.add(BatchNormalization())
 
         if use_bidirectional:
-            model.add(Bidirectional(GRU(gru_units, activation=activation)))
+            model.add(Bidirectional(LSTM(lstm_units, activation=activation)))
         else:
-            model.add(GRU(gru_units, activation=activation))
+            model.add(LSTM(lstm_units, activation=activation))
         model.add(Dropout(dropout))
         model.add(BatchNormalization())
 
@@ -44,8 +44,8 @@ def build_early_late_model(sequence_length, input_shape, num_gru_layers, gru_uni
 
 def train_early_fusion(df, config):
 
-    num_gru_layers = config.num_gru_layers
-    gru_units = config.gru_units
+    num_lstm_layers = config.num_lstm_layers
+    lstm_units = config.lstm_units
     batch_size = config.batch_size
     epochs = config.epochs
     activation = config.activation_function
@@ -59,12 +59,13 @@ def train_early_fusion(df, config):
     sequence_length = config.sequence_length
     use_pca = config.use_pca
 
-    splits = create_multiclass_data_splits(
+    splits = create_data_splits(
             df,
             fold_no=0,
             num_folds=5,
             seed_value=42,
-            sequence_length=sequence_length)
+            sequence_length=sequence_length
+        )
 
     # if use_pca == True:
     #     splits = create_data_splits_pca(
@@ -108,7 +109,7 @@ def train_early_fusion(df, config):
     
     input_shape = X_train_sequences.shape[2]
 
-    model = build_early_late_model(sequence_length, input_shape, num_gru_layers, gru_units, activation, use_bidirectional, dropout, reg)
+    model = build_early_late_model(sequence_length, input_shape, num_lstm_layers, lstm_units, activation, use_bidirectional, dropout, reg)
     
     if loss == "categorical_crossentropy":
         num_classes = len(np.unique(y_train_sequences))
@@ -183,8 +184,8 @@ def train_early_fusion(df, config):
 
 def train_intermediate_fusion(df_pose, df_facial, df_audio, config):
 
-    num_gru_layers = config.num_gru_layers
-    gru_units = config.gru_units
+    num_lstm_layers = config.num_lstm_layers
+    lstm_units = config.lstm_units
     batch_size = config.batch_size
     epochs = config.epochs
     activation = config.activation_function
@@ -197,9 +198,9 @@ def train_intermediate_fusion(df_pose, df_facial, df_audio, config):
     loss = config.loss
     sequence_length = config.sequence_length
 
-    splits_pose = create_multiclass_data_splits(df_pose, fold_no=0, num_folds=5, seed_value=42, sequence_length=sequence_length)
-    splits_facial = create_multiclass_data_splits(df_facial, fold_no=0, num_folds=5, seed_value=42, sequence_length=sequence_length)
-    splits_audio = create_multiclass_data_splits(df_audio, fold_no=0, num_folds=5, seed_value=42, sequence_length=sequence_length)
+    splits_pose = create_data_splits(df_pose, fold_no=0, num_folds=5, seed_value=42, sequence_length=sequence_length)
+    splits_facial = create_data_splits(df_facial, fold_no=0, num_folds=5, seed_value=42, sequence_length=sequence_length)
+    splits_audio = create_data_splits(df_audio, fold_no=0, num_folds=5, seed_value=42, sequence_length=sequence_length)
 
     if splits_pose is None or splits_facial is None or splits_audio is None:
         return
@@ -227,15 +228,15 @@ def train_intermediate_fusion(df_pose, df_facial, df_audio, config):
 
     for feature_input in feature_inputs:
         x = feature_input
-        for _ in range(num_gru_layers):
-            x = GRU(gru_units, return_sequences=True, activation=activation, kernel_regularizer=kernel_regularizer)(x)
+        for _ in range(num_lstm_layers):
+            x = LSTM(lstm_units, return_sequences=True, activation=activation, kernel_regularizer=kernel_regularizer)(x)
             x = Dropout(dropout)(x)
             x = BatchNormalization()(x)
         feature_outputs.append(x)
 
     concatenated_features = concatenate(feature_outputs)
 
-    x = GRU(gru_units, activation=activation, kernel_regularizer=kernel_regularizer)(concatenated_features)
+    x = LSTM(lstm_units, activation=activation, kernel_regularizer=kernel_regularizer)(concatenated_features)
     x = Dropout(dropout)(x)
     x = BatchNormalization()(x)
 
@@ -320,8 +321,8 @@ def train_intermediate_fusion(df_pose, df_facial, df_audio, config):
 
 def train_late_fusion(df_pose, df_facial, df_audio, config):
 
-    num_gru_layers = config.num_gru_layers
-    gru_units = config.gru_units
+    num_lstm_layers = config.num_lstm_layers
+    lstm_units = config.lstm_units
     batch_size = config.batch_size
     epochs = config.epochs
     activation = config.activation_function
@@ -335,9 +336,9 @@ def train_late_fusion(df_pose, df_facial, df_audio, config):
     sequence_length = config.sequence_length
     use_pca = config.use_pca
 
-    splits_pose = create_multiclass_data_splits(df_pose, fold_no=0, num_folds=5, seed_value=42, sequence_length=sequence_length)
-    splits_facial = create_multiclass_data_splits(df_facial, fold_no=0, num_folds=5, seed_value=42, sequence_length=sequence_length)
-    splits_audio = create_multiclass_data_splits(df_audio, fold_no=0, num_folds=5, seed_value=42, sequence_length=sequence_length)
+    splits_pose = create_data_splits(df_pose, fold_no=0, num_folds=5, seed_value=42, sequence_length=sequence_length)
+    splits_facial = create_data_splits(df_facial, fold_no=0, num_folds=5, seed_value=42, sequence_length=sequence_length)
+    splits_audio = create_data_splits(df_audio, fold_no=0, num_folds=5, seed_value=42, sequence_length=sequence_length)
 
     if splits_pose is None or splits_facial is None or splits_audio is None:
         return
@@ -350,9 +351,9 @@ def train_late_fusion(df_pose, df_facial, df_audio, config):
     facial_input = Input(shape=(sequence_length, X_train_facial_seq.shape[2]))
     audio_input = Input(shape=(sequence_length, X_train_audio_seq.shape[2]))
 
-    pose_model = build_early_late_model(sequence_length, X_train_pose_seq.shape[2], num_gru_layers, gru_units, activation, use_bidirectional, dropout, kernel_regularizer)
-    facial_model = build_early_late_model(sequence_length, X_train_facial_seq.shape[2], num_gru_layers, gru_units, activation, use_bidirectional, dropout, kernel_regularizer)
-    audio_model = build_early_late_model(sequence_length, X_train_audio_seq.shape[2], num_gru_layers, gru_units, activation, use_bidirectional, dropout, kernel_regularizer)
+    pose_model = build_early_late_model(sequence_length, X_train_pose_seq.shape[2], num_lstm_layers, lstm_units, activation, use_bidirectional, dropout, kernel_regularizer)
+    facial_model = build_early_late_model(sequence_length, X_train_facial_seq.shape[2], num_lstm_layers, lstm_units, activation, use_bidirectional, dropout, kernel_regularizer)
+    audio_model = build_early_late_model(sequence_length, X_train_audio_seq.shape[2], num_lstm_layers, lstm_units, activation, use_bidirectional, dropout, kernel_regularizer)
 
     pose_output = pose_model(pose_input)
     facial_output = facial_model(facial_input)
@@ -448,136 +449,151 @@ def train():
     random.seed(seed_value)
     tf.random.set_seed(seed_value)
     
+    use_stats = config.use_stats
     use_pca = config.use_pca
     use_norm = config.use_norm
     fusion_type = config.fusion_type
     modality = config.modality
 
-    df = pd.read_csv("../preprocessing/merged_features/all_participants_merged_correct.csv")
-    df_norm = pd.read_csv("../preprocessing/merged_features/all_participants_merged_correct_normalized.csv")
-    df_norm_pca = pd.read_csv("../preprocessing/merged_features/all_participants_merged_correct_normalized_principal.csv")
+    df = pd.read_csv("../../preprocessing/merged_features/all_participants_merged_correct.csv")
+    df_norm = pd.read_csv("../../preprocessing/merged_features/all_participants_merged_correct_normalized.csv")
+    df_norm_pca = pd.read_csv("../../preprocessing/merged_features/all_participants_merged_correct_normalized_principal.csv")
 
-    df_pose = pd.read_csv("../preprocessing/individual_features/all_participants_pose_features.csv")
-    df_pose_norm = pd.read_csv("../preprocessing/individual_features/all_participants_pose_features_norm.csv")
-    df_pose_norm_pca = pd.read_csv("../preprocessing/individual_features/all_participants_pose_features_norm_pca.csv")
+    df_stats = pd.read_csv("../../preprocessing/stats_features/all_participants_merged_correct_stats.csv")
+    df_norm_stats = pd.read_csv("../../preprocessing/stats_features/all_participants_merged_correct_normalized_stats.csv")
+    df_norm_pca_stats = pd.read_csv("../../preprocessing/stats_features/all_participants_merged_correct_normalized_principal_stats.csv")
 
-    df_facial = pd.read_csv("../preprocessing/individual_features/all_participants_facial_features.csv")
-    df_facial_norm = pd.read_csv("../preprocessing/individual_features/all_participants_facial_features_norm.csv")
-    df_facial_norm_pca = pd.read_csv("../preprocessing/individual_features/all_participants_facial_features_norm_pca.csv")
+    df_pose = pd.read_csv("../../preprocessing/individual_features/all_participants_pose_features.csv")
+    df_pose_norm = pd.read_csv("../../preprocessing/individual_features/all_participants_pose_features_norm.csv")
+    df_pose_norm_pca = pd.read_csv("../../preprocessing/individual_features/all_participants_pose_features_norm_pca.csv")
 
-    df_audio = pd.read_csv("../preprocessing/individual_features/all_participants_audio_features.csv")
-    df_audio_norm = pd.read_csv("../preprocessing/individual_features/all_participants_audio_features_norm.csv")
-    df_audio_norm_pca = pd.read_csv("../preprocessing/individual_features/all_participants_audio_features_norm_pca.csv")
+    df_facial = pd.read_csv("../../preprocessing/individual_features/all_participants_facial_features.csv")
+    df_facial_norm = pd.read_csv("../../preprocessing/individual_features/all_participants_facial_features_norm.csv")
+    df_facial_norm_pca = pd.read_csv("../../preprocessing/individual_features/all_participants_facial_features_norm_pca.csv")
 
-    df_pose_facial = pd.read_csv("../preprocessing/semi_merged_features/all_participants_pose_facial_features.csv")
-    df_pose_facial_norm = pd.read_csv("../preprocessing/semi_merged_features/all_participants_pose_facial_features_norm.csv")
-    df_pose_facial_norm_pca = pd.read_csv("../preprocessing/semi_merged_features/all_participants_pose_facial_features_norm_pca.csv")
+    df_audio = pd.read_csv("../../preprocessing/individual_features/all_participants_audio_features.csv")
+    df_audio_norm = pd.read_csv("../../preprocessing/individual_features/all_participants_audio_features_norm.csv")
+    df_audio_norm_pca = pd.read_csv("../../preprocessing/individual_features/all_participants_audio_features_norm_pca.csv")
 
-    df_pose_audio = pd.read_csv("../preprocessing/semi_merged_features/all_participants_pose_audio_features.csv")
-    df_pose_audio_norm = pd.read_csv("../preprocessing/semi_merged_features/all_participants_pose_audio_features_norm.csv")
-    df_pose_audio_norm_pca = pd.read_csv("../preprocessing/semi_merged_features/all_participants_pose_audio_features_norm_pca.csv")
+    df_pose_facial = pd.read_csv("../../preprocessing/semi_merged_features/all_participants_pose_facial_features.csv")
+    df_pose_facial_norm = pd.read_csv("../../preprocessing/semi_merged_features/all_participants_pose_facial_features_norm.csv")
+    df_pose_facial_norm_pca = pd.read_csv("../../preprocessing/semi_merged_features/all_participants_pose_facial_features_norm_pca.csv")
 
-    df_facial_audio = pd.read_csv("../preprocessing/semi_merged_features/all_participants_facial_audio_features.csv")
-    df_facial_audio_norm = pd.read_csv("../preprocessing/semi_merged_features/all_participants_facial_audio_features_norm.csv")
-    df_facial_audio_norm_pca = pd.read_csv("../preprocessing/semi_merged_features/all_participants_facial_audio_features_norm_pca.csv")
+    df_pose_audio = pd.read_csv("../../preprocessing/semi_merged_features/all_participants_pose_audio_features.csv")
+    df_pose_audio_norm = pd.read_csv("../../preprocessing/semi_merged_features/all_participants_pose_audio_features_norm.csv")
+    df_pose_audio_norm_pca = pd.read_csv("../../preprocessing/semi_merged_features/all_participants_pose_audio_features_norm_pca.csv")
 
-    if modality == "combined":
+    df_facial_audio = pd.read_csv("../../preprocessing/semi_merged_features/all_participants_facial_audio_features.csv")
+    df_facial_audio_norm = pd.read_csv("../../preprocessing/semi_merged_features/all_participants_facial_audio_features_norm.csv")
+    df_facial_audio_norm_pca = pd.read_csv("../../preprocessing/semi_merged_features/all_participants_facial_audio_features_norm_pca.csv")
+
+    if use_stats:
         if use_norm:
             if use_pca:
-                if fusion_type == 'early':
-                    train_early_fusion(df_norm_pca, config)
+                train_early_fusion(df_norm_pca_stats, config)
+            else:
+                train_early_fusion(df_norm_stats, config)
+        else:
+            train_early_fusion(df_stats, config)
+    else:
+        if modality == "combined":
+            if use_norm:
+                if use_pca:
+                    if fusion_type == 'early':
+                        train_early_fusion(df_norm_pca, config)
 
-                elif fusion_type == 'intermediate':
-                    train_intermediate_fusion(df_pose_norm_pca, df_facial_norm_pca, df_audio_norm_pca, config)
+                    elif fusion_type == 'intermediate':
+                        train_intermediate_fusion(df_pose_norm_pca, df_facial_norm_pca, df_audio_norm_pca, config)
 
-                elif fusion_type == 'late':
-                    train_late_fusion(df_pose_norm_pca, df_facial_norm_pca, df_audio_norm_pca, config)
+                    elif fusion_type == 'late':
+                        train_late_fusion(df_pose_norm_pca, df_facial_norm_pca, df_audio_norm_pca, config)
+
+                else:
+                    if fusion_type == 'early':
+                        train_early_fusion(df_norm, config)
+
+                    elif fusion_type == 'intermediate':
+                        train_intermediate_fusion(df_pose_norm, df_facial_norm, df_audio_norm, config)
+
+                    elif fusion_type == 'late':
+                        train_late_fusion(df_pose_norm, df_facial_norm, df_audio_norm, config)
 
             else:
                 if fusion_type == 'early':
-                    train_early_fusion(df_norm, config)
+                    train_early_fusion(df, config)
 
                 elif fusion_type == 'intermediate':
-                    train_intermediate_fusion(df_pose_norm, df_facial_norm, df_audio_norm, config)
+                    train_intermediate_fusion(df_pose, df_facial, df_audio, config)
 
                 elif fusion_type == 'late':
-                    train_late_fusion(df_pose_norm, df_facial_norm, df_audio_norm, config)
+                    train_late_fusion(df_pose, df_facial, df_audio, config)
 
-        else:
-            if fusion_type == 'early':
-                train_early_fusion(df, config)
-
-            elif fusion_type == 'intermediate':
-                train_intermediate_fusion(df_pose, df_facial, df_audio, config)
-
-            elif fusion_type == 'late':
-                train_late_fusion(df_pose, df_facial, df_audio, config)
-
-    elif modality == "pose":
-        if use_norm:
-            if use_pca:
-                train_single_modality_model(df_pose_norm_pca, config)
+        elif modality == "pose":
+            if use_norm:
+                if use_pca:
+                    train_single_modality_model(df_pose_norm_pca, config)
+                else:
+                    train_single_modality_model(df_pose_norm, config)
             else:
-                train_single_modality_model(df_pose_norm, config)
-        else:
-            train_single_modality_model(df_pose, config)
+                train_single_modality_model(df_pose, config)
 
-    elif modality == "facial":
-        if use_norm:
-            if use_pca:
-                train_single_modality_model(df_facial_norm_pca, config)
+        elif modality == "facial":
+            if use_norm:
+                if use_pca:
+                    train_single_modality_model(df_facial_norm_pca, config)
+                else:
+                    train_single_modality_model(df_facial_norm, config)
             else:
-                train_single_modality_model(df_facial_norm, config)
-        else:
-            train_single_modality_model(df_facial, config)
+                train_single_modality_model(df_facial, config)
 
-    elif modality == "audio":
-        if use_norm:
-            if use_pca:
-                train_single_modality_model(df_audio_norm_pca, config)
+        elif modality == "audio":
+            if use_norm:
+                if use_pca:
+                    train_single_modality_model(df_audio_norm_pca, config)
+                else:
+                    train_single_modality_model(df_audio_norm, config)
             else:
-                train_single_modality_model(df_audio_norm, config)
-        else:
-            train_single_modality_model(df_audio, config)
+                train_single_modality_model(df_audio, config)
 
-    elif modality == "pose_facial":
-        if use_norm:
-            if use_pca:
-                train_single_modality_model(df_pose_facial_norm_pca, config)
+        elif modality == "pose_facial":
+            if use_norm:
+                if use_pca:
+                    train_single_modality_model(df_pose_facial_norm_pca, config)
+                else:
+                    train_single_modality_model(df_pose_facial_norm, config)
             else:
-                train_single_modality_model(df_pose_facial_norm, config)
-        else:
-            train_single_modality_model(df_pose_facial, config)
+                train_single_modality_model(df_pose_facial, config)
 
-    elif modality == "pose_audio":
-        if use_norm:
-            if use_pca:
-                train_single_modality_model(df_pose_audio_norm_pca, config)
+        elif modality == "pose_audio":
+            if use_norm:
+                if use_pca:
+                    train_single_modality_model(df_pose_audio_norm_pca, config)
+                else:
+                    train_single_modality_model(df_pose_audio_norm, config)
             else:
-                train_single_modality_model(df_pose_audio_norm, config)
-        else:
-            train_single_modality_model(df_pose_audio, config)
+                train_single_modality_model(df_pose_audio, config)
 
-    elif modality == "facial_audio":
-        if use_norm:
-            if use_pca:
-                train_single_modality_model(df_facial_audio_norm_pca, config)
+        elif modality == "facial_audio":
+            if use_norm:
+                if use_pca:
+                    train_single_modality_model(df_facial_audio_norm_pca, config)
+                else:
+                    train_single_modality_model(df_facial_audio_norm, config)
             else:
-                train_single_modality_model(df_facial_audio_norm, config)
-        else:
-            train_single_modality_model(df_facial_audio, config)
+                train_single_modality_model(df_facial_audio, config)
 
 def main():
     
     sweep_config = {
         'method': 'random',
-        'name': 'gru_multiclass_all_v0',
+        'name': 'lstm_all_v0',
         'parameters': {
+            'use_stats' : {'values' : [True, False]},
             'use_pca': {'values': [True, False]},
             'use_norm' : {'values' : [True, False]},
             'use_bidirectional': {'values': [True, False]},
-            'num_gru_layers': {'values': [1, 2, 3]},
-            'gru_units': {'values': [64, 128, 256]},
+            'num_lstm_layers': {'values': [1, 2, 3]},
+            'lstm_units': {'values': [64, 128, 256]},
             'dropout_rate': {'values': [0.0, 0.3, 0.5, 0.8]},
             'dense_units': {'values': [32, 64, 128]},
             'activation_function': {'values': ['tanh', 'relu', 'sigmoid']},
@@ -586,7 +602,7 @@ def main():
             'batch_size': {'values': [32, 64, 128]},
             'epochs': {'value': 500},
             'recurrent_regularizer': {'values': ['l1', 'l2', 'l1_l2']},
-            'loss' : {'values' : ["categorical_crossentropy"]},
+            'loss' : {'values' : ["binary_crossentropy", "categorical_crossentropy"]},
             'sequence_length' : {'values' : [30, 60, 90]},
             'fusion_type': {'values': ['early', 'intermediate', 'late']},
             'modality' : {'values': ['combined', 'pose', 'facial', 'audio', 'pose_facial', 'pose_audio', 'facial_audio']}
@@ -598,7 +614,7 @@ def main():
     def train_wrapper():
         train()
 
-    sweep_id = wandb.sweep(sweep=sweep_config, project="gru_multiclass_all_v0")
+    sweep_id = wandb.sweep(sweep=sweep_config, project="lstm_all_v0")
     wandb.agent(sweep_id, function=train_wrapper)
 
 if __name__ == '__main__':
