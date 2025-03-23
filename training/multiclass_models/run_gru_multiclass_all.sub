@@ -12,6 +12,7 @@
 #SBATCH --partition=gpu       # Request partition
 #SBATCH --gres=gpu:a6000:1                  # Type/number of GPUs needed
 
+
 export WANDB_API_KEY=REDACTED_WANDB_API_KEY
 
 python3 gru_multiclass_model_wandb.py

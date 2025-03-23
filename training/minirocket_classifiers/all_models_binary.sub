@@ -16,7 +16,6 @@
 #export your required environment variables below
 #################################################
 
-export WANDB_API_KEY=REDACTED_WANDB_API_KEY
 
 
 python3 all_models.py
