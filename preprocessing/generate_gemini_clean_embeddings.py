@@ -41,6 +41,7 @@ def get_ffmpeg_binary():
         return "ffmpeg"
 
 FFMPEG_BIN = get_ffmpeg_binary()
+FFPROBE_BIN = os.path.join(os.path.dirname(FFMPEG_BIN), "ffprobe") if os.path.dirname(FFMPEG_BIN) else "ffprobe"
 print(f"Using ffmpeg binary: {FFMPEG_BIN}")
 
 def get_gemini_client():
@@ -53,7 +54,7 @@ def get_video_duration_sec(path):
     """Accurately extract duration in seconds from video container."""
     try:
         cmd = [
-            FFMPEG_BIN, "-v", "error", "-show_entries", "format=duration",
+            FFPROBE_BIN, "-v", "error", "-show_entries", "format=duration",
             "-of", "default=noprint_wrappers=1:nokey=1", path
         ]
         out = subprocess.check_output(cmd).decode().strip()
