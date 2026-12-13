@@ -1,32 +1,25 @@
-# BADRobotsIRL: human reactions to successive robot failure
+# When at First You Don't Succeed: Detecting Error, Stage, and Recovery in Successive Robot Failure
 
-Code for a line of work on what people do when a robot fails them more than once, and on whether a robot can read those reactions. All three papers below use one dataset: a social robot (HelperBot, a NodBot operated by Wizard-of-Oz) answers "Sorry, I do not understand" to a participant three times in a row before acknowledging them.
+**Maria Teresa Parreira, Shannon Liu, Wendy Ju**
+Cornell University
 
-| Paper | Venue | Question | Start here |
-|---|---|---|---|
-| **When at First You Don't Succeed: Detecting Error, Stage, and Recovery in Successive Robot Failure** | HRI 2027 | Can a model read error, error stage and recovery in people it has never seen? | [HRI27/](HRI27/) |
-| Training Models to Detect Successive Robot Errors from Human Reactions | NERC 2025 | How well can per-user models detect successive errors? | [NERC25/](NERC25/) |
-| "I'm Done": Describing Human Reactions to Successive Robot Failure | HRI 2025 (LBR) | How do people react, and how do reactions change across errors? | [HRI25_LBR/](HRI25_LBR/) |
+*ACM/IEEE International Conference on Human-Robot Interaction (HRI '27), Santa Clara, CA, USA, March 2027*
 
----
-
-## When at First You Don't Succeed (HRI 2027)
-
-Maria Teresa Parreira, Shannon Liu, Wendy Ju. Cornell University.
-
-[Project page](https://irl.tech.cornell.edu/badrobotsIRL/) · [Paper (ACM DL)](https://doi.org/10.1145/3833868.3874422) · [Supplementary material](docs/static/pdfs/supplementary.pdf) · [Video](https://irl.tech.cornell.edu/badrobotsIRL/#video) · [Detailed README](HRI27/README.md)
+[**Project page**](https://irl.tech.cornell.edu/successive-robot-failure/) · [**Paper**](https://doi.org/10.1145/3833868.3874422) · [**Supplementary material**](docs/static/pdfs/supplementary.pdf) · [**Video**](https://irl.tech.cornell.edu/successive-robot-failure/#video)
 
 ![Setup and interaction vignette: a participant tells the robot they have finished a survey; the robot fails to understand three times (Error I, II, III) before acknowledging them (Recovery).](docs/static/images/teaser.jpg)
 
-*Setup and interaction vignette from Liu et al. (2025), adapted with permission. The robot fails to understand the participant three times in succession before acknowledging them.*
+*Setup and interaction vignette from Liu et al. (2025), adapted with permission. A social robot fails to understand the participant three times in succession (Error I, II, III) before acknowledging them (Recovery).*
 
-We train cross-user models (tested on participants the model has never seen, N = 24) on three tasks:
+## Overview
+
+When robots make mistakes in interaction, users react, and those reactions are a signal the robot can monitor. We train cross-user models (tested on participants the model has never seen, N = 24) on three tasks:
 
 1. **Detection**: is an error underway?
 2. **Stage**: which of the three errors is it?
 3. **Recovery**: is the user in the phase after the robot's acknowledgment?
 
-### Main results
+## Main results
 
 Macro-F1 over seconds of interaction, mean over five participant-disjoint folds.
 
@@ -42,7 +35,7 @@ Macro-F1 over seconds of interaction, mean over five participant-disjoint folds.
 - **Stage is hard from absolute behavior, and readable from change.** Describing the same features as change relative to the user's own earlier behavior raises stage identification from 0.46 to 0.62 on identical windows, and the gain survives controls for the session's fixed structure.
 - **Repair does not reset the user.** Recovery is almost never mistaken for pre-failure behavior, but 32% of recovery seconds are read as ongoing error. For the median participant it takes 5 s after the acknowledgment before a model reads them as recovered.
 
-### Where the code is
+## Where the code is
 
 | What | Where |
 |---|---|
@@ -53,9 +46,9 @@ Macro-F1 over seconds of interaction, mean over five participant-disjoint folds.
 | Relative-feature models and controls (Table 6) | [training/hierarchical_escalation/](training/hierarchical_escalation/) |
 | Result tables, confusion matrices, recovery delay (Tables 4, 5, 7) | [training/analysis/](training/analysis/), [analysis_results/](analysis_results/) |
 
-[HRI27/README.md](HRI27/README.md) maps every table in the paper to the script and the result file behind it.
+The [detailed README](HRI27/README.md) describes the dataset, inputs and evaluation, and maps every table in the paper to the script and the result file behind it.
 
-### Citation
+## Citation
 
 ```bibtex
 @inproceedings{parreira2027successive,
@@ -78,35 +71,22 @@ Macro-F1 over seconds of interaction, mean over five participant-disjoint folds.
 
 ---
 
-## Earlier papers in this repository
+## Earlier papers that share this code
 
-### Training Models to Detect Successive Robot Errors from Human Reactions (NERC 2025)
-
-Shannon Liu, Maria Teresa Parreira, Wendy Ju. [arXiv:2510.09080](https://arxiv.org/abs/2510.09080)
-
-Per-user (within-participant) LSTM and GRU models for error detection and error-stage classification, across modality combinations and fusion strategies. Details and code pointers: [NERC25/README.md](NERC25/README.md).
-
-### "I'm Done": Describing Human Reactions to Successive Robot Failure (HRI 2025 Late-Breaking Report)
-
-Shannon Liu, Maria Teresa Parreira, Wendy Ju. [doi:10.1109/HRI61500.2025.10974098](https://doi.org/10.1109/HRI61500.2025.10974098)
-
-The user study that produced the dataset, with a codebook of verbal and non-verbal reactions and a statistical analysis of facial, acoustic and pose features across errors. Details, plots and supplementary material: [HRI25_LBR/README.md](HRI25_LBR/README.md).
-
-BibTeX for both is in their READMEs.
+This repository also holds the code of two earlier papers on the same dataset: ["I'm Done": Describing Human Reactions to Successive Robot Failure](HRI25_LBR/README.md) (HRI 2025 LBR, the user study) and [Training Models to Detect Successive Robot Errors from Human Reactions](NERC25/README.md) (NERC 2025, per-user models). Their READMEs have details and BibTeX.
 
 ---
 
 ## Repository layout
 
 ```
-HRI27/              HRI 2027 paper: detailed README, supplementary material
-NERC25/             NERC 2025 paper: README with pointers into training/
-HRI25_LBR/          HRI 2025 LBR: README, annotation plots, supplementary material
+HRI27/              detailed README for this paper
+NERC25/, HRI25_LBR/ earlier papers on the same dataset
 preprocessing/      feature extraction, labels, interpolation, curated features, embeddings
-training/           all model code (see training/README.md for which folder serves which paper)
-analysis_results/   result tables built from the W&B sweeps (HRI 2027)
+training/           model code (see training/README.md)
+analysis_results/   result tables built from the W&B sweeps
 data/               empty skeleton: where the training scripts expect the datasets
-docs/               project website (GitHub Pages)
+docs/               project page (GitHub Pages)
 ```
 
 Each folder has its own README: [preprocessing](preprocessing/README.md), [training](training/README.md), [analysis_results](analysis_results/README.md), [data](data/README.md).

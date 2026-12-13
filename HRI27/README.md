@@ -3,7 +3,7 @@
 Maria Teresa Parreira, Shannon Liu, Wendy Ju. Cornell University.
 *Proceedings of the 2027 ACM/IEEE International Conference on Human-Robot Interaction (HRI '27), March 8-12, 2027, Santa Clara, CA, USA.*
 
-[Project page](https://irl.tech.cornell.edu/badrobotsIRL/) · [Paper (ACM DL)](https://doi.org/10.1145/3833868.3874422) · [Supplementary material](../docs/static/pdfs/supplementary.pdf) · [Video](https://irl.tech.cornell.edu/badrobotsIRL/#video)
+[Project page](https://irl.tech.cornell.edu/successive-robot-failure/) · [Paper (ACM DL)](https://doi.org/10.1145/3833868.3874422) · [Supplementary material](../docs/static/pdfs/supplementary.pdf) · [Video](https://irl.tech.cornell.edu/successive-robot-failure/#video)
 
 The camera-ready PDF is distributed by ACM and is not stored in this repository; use the DOI link.
 

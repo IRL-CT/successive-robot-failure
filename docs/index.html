@@ -14,8 +14,8 @@
   <meta property="og:site_name" content="Interaction Research Lab, Cornell Tech">
   <meta property="og:title" content="When at First You Don't Succeed: Detecting Error, Stage, and Recovery in Successive Robot Failure">
   <meta property="og:description" content="Reading human reactions to successive robot failure, in people the model has never seen. HRI 2027.">
-  <meta property="og:url" content="https://irl.tech.cornell.edu/badrobotsIRL/">
-  <meta property="og:image" content="https://irl.tech.cornell.edu/badrobotsIRL/static/images/teaser.jpg">
+  <meta property="og:url" content="https://irl.tech.cornell.edu/successive-robot-failure/">
+  <meta property="og:image" content="https://irl.tech.cornell.edu/successive-robot-failure/static/images/teaser.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Google Scholar -->
@@ -90,7 +90,7 @@
                   </a>
                 </span>
                 <span class="link-block">
-                  <a href="https://github.com/IRL-CT/badrobotsIRL" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <a href="https://github.com/IRL-CT/successive-robot-failure" target="_blank" class="external-link button is-normal is-rounded is-dark">
                     <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
                   </a>
                 </span>
@@ -109,7 +109,7 @@
     </div>
   </section>
 
-  <!-- ============================== Teaser ============================== -->
+  <!-- ============================== Teaser + Video ============================== -->
   <section class="hero teaser">
     <div class="container is-max-desktop">
       <div class="hero-body">
@@ -121,23 +121,15 @@
             succession (Error I, II, III), before acknowledging them (Recovery). Adapted with permission.
           </figcaption>
         </figure>
-      </div>
-    </div>
-  </section>
 
-  <!-- ============================== Video ============================== -->
-  <section class="hero teaser" id="video">
-    <div class="container is-max-desktop">
-      <div class="hero-body">
-        <figure class="paper-video">
+        <figure class="paper-video" id="video">
           <video controls preload="metadata" playsinline poster="static/images/video_poster.jpg">
             <source src="static/videos/hri2027_video.mp4" type="video/mp4">
             Your browser does not play embedded video. <a href="static/videos/hri2027_video.mp4">Download the video</a>.
           </video>
           <figcaption class="figure-caption">
-            Example interactions from the dataset. A participant finishes a survey and tells the robot; the robot answers
-            &ldquo;Sorry, I do not understand&rdquo; three times in a row (Error I, II, III) before acknowledging them (Recovery).
-            Reproduced with permission from Liu et al. (2025).
+            Supplementary video: example interactions from the dataset, labelled by phase. Reproduced with permission from
+            Liu et al. (2025).
           </figcaption>
         </figure>
       </div>
@@ -483,13 +475,11 @@
   <!-- ============================== Related ============================== -->
   <section class="section hero is-light">
     <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered">Related Work from Our Lab</h2>
+      <h2 class="title is-3 has-text-centered">Related Work</h2>
       <div class="content">
         <ul>
-          <li><a href="https://doi.org/10.1109/HRI61500.2025.10974098" target="_blank">&ldquo;I&rsquo;m Done&rdquo;: Describing Human Reactions to Successive Robot Failure</a>. Liu, Parreira and Ju, HRI 2025. The study that produced this dataset.</li>
-          <li><a href="https://arxiv.org/abs/2510.09080" target="_blank">Training Models to Detect Successive Robot Errors from Human Reactions</a>. Liu, Parreira and Ju, 2025. Per-user models on the same recordings.</li>
-          <li><a href="https://irl.tech.cornell.edu/badrobots-feat-neckface/" target="_blank">&ldquo;Why the face?&rdquo;: Exploring Robot Error Detection Using Instrumented Observer Reactions</a>. Parreira et al., THRI 2026.</li>
-          <li><a href="https://arxiv.org/abs/2303.04835" target="_blank">The Bystander Affect Detection (BAD) Dataset for Failure Detection in HRI</a>. Bremers et al., IROS 2023.</li>
+          <li><a href="https://doi.org/10.1109/HRI61500.2025.10974098" target="_blank">&ldquo;I&rsquo;m Done&rdquo;: Describing Human Reactions to Successive Robot Failure</a>. Liu, Parreira and Ju, HRI 2025. The study and dataset this paper builds on.</li>
+          <li><a href="https://arxiv.org/abs/2510.09080" target="_blank">Training Models to Detect Successive Robot Errors from Human Reactions</a>. Liu, Parreira and Ju, 2025. Per-user models on the same recordings: the within-user ceiling for our cross-user results.</li>
         </ul>
       </div>
     </div>
