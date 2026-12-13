@@ -1,15 +1,19 @@
 # When at First You Don't Succeed: Detecting Error, Stage, and Recovery in Successive Robot Failure
 
-**Maria Teresa Parreira, Shannon Liu, Wendy Ju**
+**[Maria Teresa Parreira](https://www.mariateresaparreira.com/), [Shannon Liu](https://github.com/shannon-jliu), [Wendy Ju](https://wendyju.com/)**
 Cornell University
 
 *ACM/IEEE International Conference on Human-Robot Interaction (HRI '27), Santa Clara, CA, USA, March 2027*
 
-[**Project page**](https://irl.tech.cornell.edu/successive-robot-failure/) · [**Paper**](https://doi.org/10.1145/3833868.3874422) · [**Supplementary material**](docs/static/pdfs/supplementary.pdf) · [**Video**](https://irl.tech.cornell.edu/successive-robot-failure/#video)
+[**Project page**](https://irl.tech.cornell.edu/successive-robot-failure/) · [**Paper**](https://doi.org/10.1145/3833868.3874422) · [**Supplementary material**](docs/static/pdfs/supplementary.pdf) · [**Video**](https://irl.tech.cornell.edu/successive-robot-failure/#video) · [**Code**](https://github.com/IRL-CT/successive-robot-failure)
 
 ![Setup and interaction vignette: a participant tells the robot they have finished a survey; the robot fails to understand three times (Error I, II, III) before acknowledging them (Recovery).](docs/static/images/teaser.jpg)
 
 *Setup and interaction vignette from Liu et al. (2025), adapted with permission. A social robot fails to understand the participant three times in succession (Error I, II, III) before acknowledging them (Recovery).*
+
+[![Supplementary video: example interactions from the dataset (click to watch on the project page)](docs/static/images/video_poster.jpg)](https://irl.tech.cornell.edu/successive-robot-failure/#video)
+
+*Supplementary video, reproduced with permission from Liu et al. (2025). Click to watch on the project page.*
 
 ## Overview
 
