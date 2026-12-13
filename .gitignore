@@ -1,74 +1,94 @@
-.venv
-wandb
+# =============================================================================
+# PARTICIPANT DATA: never commit.
+# Recordings, audio, transcripts, per-frame features and embeddings of study
+# participants stay on lab storage. See data/README.md for how to request them.
+# =============================================================================
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.rttm
+*.npy
+*.npz
+*.csv
+*.txt
+*.pkl
+*.tar.gz
+data/transcripts/
+data/embeddings/*
+data/embeddings_old/*
+preprocessing/diarization_data.json
 preprocessing/final_features
 preprocessing/individual_features
 preprocessing/merged_features
 preprocessing/semi_merged_features
-preprocessing/gaze_features.csv
 preprocessing/full_features
 preprocessing/stats_features
 preprocessing/rf_features
-training/multiclass_models/gru.py
-training/__pycache__
-training/minirocket_classifiers/wandb
-training/minirocket_classifiers/__pycache__
-training_outputs
-best_model.keras    
-training/__pycache__
-training/binary_models/__pycache__
-training/binary_models/training_outputs
-training/binary_models/wandb
-training/multiclass_models/__pycache__
-training/multiclass_models/training_outputs
-training/multiclass_models/wandb
-training/feature_extraction
+preprocessing/gaze_features.csv
 preprocessing/text_embeddings.csv
 preprocessing/text_embeddings_pca.csv
 preprocessing/clip_text_embeddings.csv
 preprocessing/clip_text_embeddings_pca.csv
-get-pip.py
-wandb/
-**/wandb/
-**/**/wandb/
-**/*.sub
-**/__pycache__/
-training/binary_models/__pycache__
-training/binary_models/wandb
-training/binary_models/training_outputs
-training/multiclass_models/__pycache__
-training/multiclass_models/wandb
-training/multiclass_models/training_outputs
-training/transformer/wandb
-training/transformer/__pycache__
-training/transformer/training_outputs
-training/linear_classifiers/__pycache__
-training/rnn/__pycache__
-data/transcripts/
-*.csv
-training/badnet/__pycache__
-training/badnet/wandb
-training/badnet/output
-training/badnet/checkpoints
-training/badnet/badnet.sub
-training/linear_classifiers/__pycache__
-training/linear_classifiers/wandb
-training/linear_classifiers/training_outputs
-training/linear_classifiers/svm.sub
-training/linear_classifiers/sgd.sub
-training/linear_classifiers/rf.sub
-training/linear_classifiers/mlp.sub
-training/linear_classifiers/knn.sub
-training/binary_models/wandb/*.log
-training/binary_models/wandb/latest-run
-*.txt
+training/feature_extraction/nodbot_wav_files_silenced/
+training/feature_extraction/speaker_diarization_csv/
+training/feature_extraction/ast/
+
+# Keep the (empty) data directory skeleton.
 !/data/
 !/data/README.md
 !/data/*/.gitkeep
-*.mp4
-data/embeddings/*.nfs*
-*.tar.gz
-*.pkl
-preprocessing/diarization_data.json
-*.log
+
+# The one video that is public: the HRI '27 supplementary video on the website.
+!/docs/static/videos/hri2027_video.mp4
+
+# =============================================================================
+# Papers. The camera-ready PDF is distributed by ACM: link to the DOI instead
+# of uploading it. Supplementary PDFs are force-added where they are public.
+# =============================================================================
+*.pdf
+HRI27/HRI27_SuccessiveError_submit.pdf
+HRI27/hri2027_video.mp4
+
+# =============================================================================
+# Secrets and local environment
+# =============================================================================
 .env
 *.env
+.venv
+get-pip.py
+
+# =============================================================================
+# Run artifacts: W&B, SLURM, checkpoints, caches
+# =============================================================================
+wandb/
+**/wandb/
+**/*.sub
+*.log
+*.out
+*.err
+**/__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+*.nfs*
+training_outputs
+**/training_outputs/
+best_model.keras
+*.keras
+training/badnet/output
+training/badnet/checkpoints
+training/multiclass_models/gru.py
+
+# Analysis outputs: regenerable prediction dumps.
+# The small result tables under training/analysis/, analysis_results/ and
+# training/hierarchical_escalation/ are force-added (they ARE the result).
+training/analysis/headline_predictions.csv
+
+# Dependency lists are not data.
+!requirements.txt
+!**/requirements.txt
