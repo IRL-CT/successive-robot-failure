@@ -3,7 +3,9 @@
 # The W&B export and the per-prediction registries are regenerated artefacts.
 !relative_controls.csv
 !confusion_*.csv
-!decay_best_exact_k*.csv
+# Recovery-delay tables: only the aggregate trajectories are published; the
+# per-participant tables (one row per session) stay local.
+!decay_best_exact_k*_trajectory.csv
 !smote_*.csv
 v6_escalation_export.csv
 headline_predictions_rebuttal_*.csv

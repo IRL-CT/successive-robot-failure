@@ -1,6 +1,20 @@
 # Data Directory
 
-This directory contains all CSV datasets used by the training scripts. Need to generate or copy them into the appropriate subdirectories.
+This directory is an **empty skeleton**: it shows where the training scripts expect the datasets, but the datasets themselves are not in this repository.
+
+## Data access and privacy
+
+The recordings, audio, transcripts, per-frame features and embeddings come from study participants and were collected under an exempt IRB protocol at Cornell University. They are **not public and must never be committed here**: the repository's [.gitignore](../.gitignore) blocks audio, video, CSV, NumPy and pickle files for that reason. If you are interested in the data for research, contact the authors (contact details are in the papers).
+
+If you work in this repository with the data on disk:
+
+- keep the data inside `data/` (ignored), or outside the repository;
+- do not force-add (`git add -f`) anything that is derived from a single participant's recording;
+- aggregate result tables (scores per model, confusion matrices) are fine to commit.
+
+## Layout expected by the scripts
+
+Generate the datasets with [../preprocessing/](../preprocessing/README.md), or copy them into the subdirectories below.
 
 ## Directory Structure
 

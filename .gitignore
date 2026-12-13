@@ -52,7 +52,13 @@ training/feature_extraction/ast/
 # =============================================================================
 *.pdf
 HRI27/HRI27_SuccessiveError_submit.pdf
+!/docs/static/pdfs/supplementary.pdf
+!/HRI25_LBR/HRI25_LBR_BadRobotsIRL_supp.pdf
+
+# Source copies of website assets: the published copies live under docs/static/.
 HRI27/hri2027_video.mp4
+HRI27/HRI27_SuccessiveError_supp.pdf
+HRI27/hri_figuresetup.png
 
 # =============================================================================
 # Secrets and local environment
@@ -92,3 +98,16 @@ training/analysis/headline_predictions.csv
 # Dependency lists are not data.
 !requirements.txt
 !**/requirements.txt
+
+# Internal working notes (revision plans, work reports, reviewer responses):
+# kept locally, not part of the public release.
+training/analysis/HRI27_*.md
+training/analysis/WORK_REPORT.md
+training/analysis/*_patch.md
+training/analysis/rebuttal/REBUTTAL_RESULTS.md
+
+# Result tables with one row per participant stay local; aggregate tables are
+# published (see the per-folder .gitignore files and README.md "Data and privacy").
+training/analysis/per_participant_*.csv
+training/analysis/decay_recov_*.csv
+!training/analysis/decay_recov_*_trajectory.csv

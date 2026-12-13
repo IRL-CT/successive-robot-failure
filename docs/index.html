@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>When at First You Don't Succeed: Detecting Error, Stage, and Recovery in Successive Robot Failure</title>
+  <meta name="description" content="Cross-user models that read a person's reactions to a robot failing three times in a row: detecting ongoing error, which error it is, and whether the user has recovered after the robot's repair.">
+  <meta name="keywords" content="human-robot interaction, robot error, failure recovery, successive error, conversational repair, social signals, cross-user generalization, HRI">
+  <meta name="author" content="Maria Teresa Parreira, Shannon Liu, Wendy Ju">
+
+  <!-- Open Graph / social preview -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Interaction Research Lab, Cornell Tech">
+  <meta property="og:title" content="When at First You Don't Succeed: Detecting Error, Stage, and Recovery in Successive Robot Failure">
+  <meta property="og:description" content="Reading human reactions to successive robot failure, in people the model has never seen. HRI 2027.">
+  <meta property="og:url" content="https://irl.tech.cornell.edu/badrobotsIRL/">
+  <meta property="og:image" content="https://irl.tech.cornell.edu/badrobotsIRL/static/images/teaser.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Google Scholar -->
+  <meta name="citation_title" content="When at First You Don't Succeed: Detecting Error, Stage, and Recovery in Successive Robot Failure">
+  <meta name="citation_author" content="Parreira, Maria Teresa">
+  <meta name="citation_author" content="Liu, Shannon">
+  <meta name="citation_author" content="Ju, Wendy">
+  <meta name="citation_conference_title" content="Proceedings of the 2027 ACM/IEEE International Conference on Human-Robot Interaction">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_doi" content="10.1145/3833868.3874422">
+
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/custom.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+</head>
+<body>
+
+  <button class="scroll-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+
+  <!-- ============================== Title ============================== -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">
+              <span class="title-lead">When at First You Don&rsquo;t Succeed:</span>
+              Detecting Error, Stage, and Recovery in Successive Robot Failure
+            </h1>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><a href="https://www.mariateresaparreira.com/" target="_blank">Maria Teresa Parreira</a>,</span>
+              <span class="author-block">Shannon Liu,</span>
+              <span class="author-block"><a href="https://wendyju.com/" target="_blank">Wendy Ju</a></span>
+            </div>
+
+            <div class="affiliations">
+              <span class="author-block">Cornell University</span>
+            </div>
+
+            <div class="publication-venue">ACM/IEEE International Conference on Human-Robot Interaction (HRI), 2027</div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://doi.org/10.1145/3833868.3874422" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="ai ai-doi"></i></span><span>Paper</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="static/pdfs/supplementary.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Supplementary</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#video" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-video"></i></span><span>Video</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://github.com/IRL-CT/badrobotsIRL" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
+                  </a>
+                </span>
+                <!-- TODO: uncomment once the arXiv version is available.
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/XXXX.XXXXX" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span>
+                  </a>
+                </span>
+                -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Teaser ============================== -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <figure class="paper-figure">
+          <img src="static/images/teaser.jpg" alt="Left: the experiment room, with the HelperBot robot on a table next to a tablet. Right: eight frames of one participant across the interaction, from the survey, through three robot errors in which the robot says 'Sorry, I do not understand' and the participant shows confusion and then frustration, to the recovery, when the robot says 'Okay, I will call the researcher'.">
+          <figcaption class="figure-caption">
+            Setup and interaction vignette from Liu et al. (2025). Participants were instructed to complete a survey on a
+            tablet and notify the robot verbally when finished. The robot failed to understand the participant three times in
+            succession (Error I, II, III), before acknowledging them (Recovery). Adapted with permission.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Video ============================== -->
+  <section class="hero teaser" id="video">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <figure class="paper-video">
+          <video controls preload="metadata" playsinline poster="static/images/video_poster.jpg">
+            <source src="static/videos/hri2027_video.mp4" type="video/mp4">
+            Your browser does not play embedded video. <a href="static/videos/hri2027_video.mp4">Download the video</a>.
+          </video>
+          <figcaption class="figure-caption">
+            Example interactions from the dataset. A participant finishes a survey and tells the robot; the robot answers
+            &ldquo;Sorry, I do not understand&rdquo; three times in a row (Error I, II, III) before acknowledging them (Recovery).
+            Reproduced with permission from Liu et al. (2025).
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Abstract ============================== -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              When robots make mistakes in interaction, users often react, and those reactions are a signal the robot can
+              monitor. They are informative about the breakdown, and about the repair that follows. Using a dataset (N=24) in
+              which a social robot fails to understand its user three times before acknowledging them, we train models on three
+              tasks: 1) detection of ongoing error, 2) identification of which of the three errors is underway, and 3) detection
+              of the recovery phase. Error detection generalizes to unseen participants (macro-F1 0.79), and performance is
+              comparable across feature representations, leaving the choice between them to deployment constraints rather than
+              accuracy. Error identification models perform poorly when classifying from absolute user behavioral state, but
+              improve when features express change relative to the user&rsquo;s own earlier behavior. Finally, we find that a
+              large share of recovery reactions are read as ongoing error, indicating that, to a cross-user model, the behavioral
+              signature of failure persists past the robot repair rather than resolving with it. Together, these results argue
+              for treating recovery as a detection target in its own right, and for representing successive failure as deviation
+              from the user rather than as an absolute state.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Key findings ============================== -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Key Findings</h2>
+      <div class="columns is-multiline">
+        <div class="column is-half">
+          <div class="stat-tile">
+            <div class="stat-value">0.79</div>
+            <div class="stat-label">Macro-F1 for detecting an ongoing error in unseen participants</div>
+            <div class="stat-detail">Face alone reaches 0.735, a pretrained video embedding 0.779 and the best fusion 0.789. The spread is smaller than the confidence interval on any one of them.</div>
+          </div>
+        </div>
+        <div class="column is-half">
+          <div class="stat-tile">
+            <div class="stat-value">0.46 &rarr; 0.62</div>
+            <div class="stat-label">Error-stage F1 when features describe change relative to the user</div>
+            <div class="stat-detail">Same windows, same modalities. No modality or fusion identified the stage above 0.47 from absolute behavioral state.</div>
+          </div>
+        </div>
+        <div class="column is-half">
+          <div class="stat-tile">
+            <div class="stat-value">32%</div>
+            <div class="stat-label">Of recovery seconds are read as ongoing error</div>
+            <div class="stat-detail">Only 7% are read as pre-failure behavior. After the repair, users do not look the way they did before the first failure; they still look like the failure.</div>
+          </div>
+        </div>
+        <div class="column is-half">
+          <div class="stat-tile">
+            <div class="stat-value">5 s</div>
+            <div class="stat-label">Median delay before a model reads the user as recovered</div>
+            <div class="stat-detail">In a recovery phase that lasts about 10 s. 22 of 24 participants reach a sustained recovery prediction; two never do before the recording ends.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Study and tasks ============================== -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Dataset and Tasks</h2>
+      <div class="content section-lead has-text-justified">
+        <p>
+          We use the dataset of <a href="https://doi.org/10.1109/HRI61500.2025.10974098" target="_blank">Liu et al. (2025)</a>.
+          Participants completed a survey on a tablet and were told to notify HelperBot, a NodBot robot operated by
+          Wizard-of-Oz, aloud when finished. The robot followed a fixed script: it answered &ldquo;Sorry, I do not
+          understand&rdquo; to the first three attempts and acknowledged the fourth. 24 participants form the dataset;
+          sessions lasted 40.1 &plusmn; 5.3 s. A camera below the robot recorded face, upper body and speech.
+        </p>
+      </div>
+
+      <div class="phase-strip">
+        <div class="phase is-survey">
+          <div class="phase-name">Survey</div>
+          <div class="phase-detail">The participant fills in a survey, then tells the robot they are done.</div>
+        </div>
+        <div class="phase is-e1">
+          <div class="phase-name">Error I</div>
+          <div class="phase-detail">&ldquo;Sorry, I do not understand.&rdquo;</div>
+        </div>
+        <div class="phase is-e2">
+          <div class="phase-name">Error II</div>
+          <div class="phase-detail">&ldquo;Sorry, I do not understand.&rdquo;</div>
+        </div>
+        <div class="phase is-e3">
+          <div class="phase-name">Error III</div>
+          <div class="phase-detail">&ldquo;Sorry, I do not understand.&rdquo;</div>
+        </div>
+        <div class="phase is-recovery">
+          <div class="phase-name">Recovery</div>
+          <div class="phase-detail">&ldquo;Okay, I will call the researcher.&rdquo;</div>
+        </div>
+      </div>
+      <p class="table-note">Every session has the same five contiguous phases. Each error phase starts at the robot&rsquo;s failing utterance.</p>
+
+      <div class="table-container" style="margin-top: 2rem;">
+        <table class="table is-fullwidth is-hoverable results-table">
+          <thead>
+            <tr><th>Task</th><th>Question for the robot</th><th>Classes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Detection</strong></td><td>Is an error underway?</td><td>survey vs. error</td></tr>
+            <tr><td><strong>Stage</strong></td><td>Which error is it?</td><td>survey / Error I / Error II / Error III</td></tr>
+            <tr><td><strong>Recovery</strong></td><td>Has the breakdown resolved?</td><td>error vs. recovery, and survey / error / recovery</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">
+        All three are <strong>cross-user</strong> tasks: every model is evaluated on participants it has never seen
+        (5-fold participant-level cross-validation). Recovery is its own class, not a second instance of &ldquo;no error&rdquo;.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================== Method ============================== -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Method</h2>
+
+      <div class="columns is-variable is-6">
+        <div class="column is-half">
+          <h3 class="title is-5">Inputs</h3>
+          <div class="table-container">
+            <table class="table is-fullwidth results-table">
+              <thead>
+                <tr><th></th><th>Modality</th><th class="num">Dim.</th><th>Source</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>F</strong></td><td>Facial action units + gaze</td><td class="num">43</td><td>OpenFace 2.0</td></tr>
+                <tr><td><strong>A</strong></td><td>Acoustic (participant turns)</td><td class="num">25</td><td>openSMILE eGeMAPS</td></tr>
+                <tr><td><strong>P</strong></td><td>Upper-body pose</td><td class="num">24</td><td>OpenPose</td></tr>
+                <tr><td><strong>T</strong></td><td>Utterance content</td><td class="num">512</td><td>CLIP text encoder</td></tr>
+                <tr><td><strong>C</strong></td><td>Utterance change</td><td class="num">1</td><td>cosine between consecutive T</td></tr>
+                <tr><td><strong>G</strong></td><td>Audio-visual embedding</td><td class="num">128&ndash;3072</td><td>Gemini Embedding 2</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">
+            All inputs describe the participant. The robot&rsquo;s utterances are located by speaker diarization and silenced
+            before any acoustic feature or embedding is computed.
+          </p>
+        </div>
+        <div class="column is-half">
+          <h3 class="title is-5">Relative features</h3>
+          <div class="content has-text-justified">
+            <p>
+              The features above describe a participant&rsquo;s state in absolute terms, against the population. We also
+              describe the same features relative to that participant&rsquo;s own earlier behavior. From the 1 Hz feature
+              stream and a window of 1&ndash;5 s we compute:
+            </p>
+            <ul>
+              <li><strong>current</strong>: the window mean;</li>
+              <li><strong>&Delta;base</strong>: current minus the participant&rsquo;s first seconds of the session;</li>
+              <li><strong>&Delta;prev</strong>: current minus the previous window;</li>
+              <li><strong>drift</strong>: current minus the running mean of all previous windows.</li>
+            </ul>
+            <p>Each block can be switched off, so &ldquo;current only&rdquo; reproduces an absolute-state model on the same pipeline.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="title is-5">Models and evaluation</h3>
+      <div class="content has-text-justified">
+        <p>
+          We compare window-level classifiers (random forest, SGD linear models, SVM, MLP, <em>k</em>-NN), sequence models
+          (GRU, LSTM, Transformer, with up to 3 s of context) and relative-feature models, with hyperparameters chosen on
+          validation folds by random search. Because frames at 100 fps are highly autocorrelated, all metrics are computed
+          over <strong>seconds of interaction</strong>: macro-averaged F1 (primary), macro one-vs-rest AUC and false-negative
+          rate, as the mean over five participant-disjoint folds, with 95% confidence intervals from 1,000 bootstrap resamples
+          of participants.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Results ============================== -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Results</h2>
+
+      <h3 class="title is-5">Best cross-user configuration per task</h3>
+      <div class="table-container">
+        <table class="table is-fullwidth results-table">
+          <thead>
+            <tr><th>Task</th><th>Configuration</th><th class="num">F1</th><th class="num">95% CI</th><th class="num">AUC</th><th class="num">FNR</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Detection</strong></td><td>Random forest; F+P+T + Gemini 3072-D (video+audio)</td><td class="num is-best">0.789</td><td class="num">[0.70, 0.87]</td><td class="num">0.853</td><td class="num">0.066</td></tr>
+            <tr><td><strong>Stage</strong></td><td>SGD; F+T</td><td class="num is-best">0.469</td><td class="num">[0.36, 0.55]</td><td class="num">0.695</td><td class="num">0.523</td></tr>
+            <tr><td><strong>Stage</strong> (relative)</td><td>Random forest; P + Gemini 256-D (video+audio); &Delta;base + &Delta;prev + drift</td><td class="num is-best">0.631</td><td class="num">[0.56, 0.70]</td><td class="num">0.845</td><td class="num">0.371</td></tr>
+            <tr class="muted-row"><td><strong>Detection</strong> (relative)</td><td>Logistic regression; A; &Delta;base + &Delta;prev + drift</td><td class="num">0.959</td><td class="num">[0.93, 0.99]</td><td class="num">0.981</td><td class="num">0.031</td></tr>
+            <tr><td><strong>Recovery</strong> (binary)</td><td>Random forest; F+A+P + Gemini 128-D (video+audio)</td><td class="num is-best">0.735</td><td class="num">[0.62, 0.82]</td><td class="num">0.847</td><td class="num">0.474</td></tr>
+            <tr><td><strong>Recovery</strong> (3-class)</td><td>Random forest; F+A+P + Gemini 768-D (video+audio)</td><td class="num is-best">0.682</td><td class="num">[0.59, 0.77]</td><td class="num">0.836</td><td class="num">0.328</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">
+        Single highest-scoring run per task. Uniform-random baselines: binary F1 &asymp; 0.49, four-class F1 &asymp; 0.25.
+        The grey row is per-user calibration, not a detection result: its whole gain comes from the own-baseline term, and it
+        falls to 0.717 and 0.575 when the session start is uncertain by 5 s and 10 s.
+        Prior per-user models reach F1 = 0.924 for detection and 0.800 for stage
+        (<a href="https://arxiv.org/abs/2510.09080" target="_blank">Liu et al., 2025</a>).
+      </p>
+
+      <h3 class="title is-5" style="margin-top: 2.5rem;">Detection: no representation is decisive</h3>
+      <div class="table-container">
+        <table class="table is-fullwidth results-table">
+          <thead>
+            <tr><th>Inputs</th><th>Model</th><th class="num">F1 &plusmn; SD</th><th class="num">AUC</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>F (face)</td><td>RF</td><td class="num">0.735 &plusmn; 0.036</td><td class="num">0.799</td></tr>
+            <tr><td>A (acoustic)</td><td>SGD</td><td class="num">0.723 &plusmn; 0.087</td><td class="num">0.803</td></tr>
+            <tr><td>P (pose)</td><td>GRU</td><td class="num">0.724 &plusmn; 0.099</td><td class="num">0.799</td></tr>
+            <tr class="muted-row"><td>T (utterance content)</td><td>SGD</td><td class="num">0.482 &plusmn; 0.049</td><td class="num">0.630</td></tr>
+            <tr class="muted-row"><td>C (utterance change)</td><td>SGD</td><td class="num">0.487 &plusmn; 0.055</td><td class="num">0.606</td></tr>
+            <tr><td>F+A+P+T</td><td>RF</td><td class="num">0.775 &plusmn; 0.024</td><td class="num">0.851</td></tr>
+            <tr><td>G<sub>3072</sub> [video]</td><td>RF</td><td class="num">0.779 &plusmn; 0.067</td><td class="num">0.829</td></tr>
+            <tr><td>G<sub>3072</sub> [video+audio]</td><td>RF</td><td class="num">0.769 &plusmn; 0.047</td><td class="num">0.853</td></tr>
+            <tr><td>F+P+T+G<sub>3072</sub> [video+audio]</td><td>RF</td><td class="num is-best">0.789 &plusmn; 0.051</td><td class="num">0.853</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">
+        Selected rows of the paper&rsquo;s Table 2; best run per input set. Grey rows sit at chance: what people say when a
+        robot fails does not separate error from non-error across people, while how they look and sound does.
+      </p>
+
+      <h3 class="title is-5" style="margin-top: 2.5rem;">Stage: absolute versus relative features</h3>
+      <div class="table-container">
+        <table class="table is-fullwidth results-table">
+          <thead>
+            <tr><th>Features</th><th class="num">Detection F1</th><th class="num">Stage F1</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Absolute, best overall (0.01&ndash;0.3 s windows)</td><td class="num">0.789</td><td class="num">0.469</td></tr>
+            <tr><td>Absolute (current only), 5 s windows</td><td class="num">0.676</td><td class="num">0.458</td></tr>
+            <tr><td>&Delta;prev + drift</td><td class="num">0.673</td><td class="num is-best">0.620</td></tr>
+            <tr><td>&Delta;prev + drift + &Delta;base</td><td class="num">0.959</td><td class="num">0.618</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="content has-text-justified">
+        <p>
+          The relative configuration is retrained on the same pipeline with only the current block, then with the change
+          blocks (5 s windows, 2 s stride, same modalities and folds; mean over three seeds). Window length explains none of
+          the stage gain. Because the phases always occur in the same order, we check that the relative features read
+          behavior and not session position:
+        </p>
+        <ul>
+          <li><strong>Shifted labels</strong>, real features: stage falls to chance (0.251).</li>
+          <li><strong>Gaussian noise inputs</strong>, session structure intact: 0.337.</li>
+          <li><strong>Seconds shuffled within each phase</strong>: 0.589, a cost of 0.03.</li>
+          <li><strong>Session start unknown</strong> to within 5 s: relative features still lead absolute state, 0.597 vs. 0.391.</li>
+        </ul>
+      </div>
+
+      <h3 class="title is-5" style="margin-top: 2.5rem;">Recovery: repair does not reset the user</h3>
+      <div class="columns is-variable is-6">
+        <div class="column is-half">
+          <div class="table-container">
+            <table class="table is-fullwidth results-table">
+              <thead>
+                <tr><th>True &darr; / Predicted &rarr;</th><th class="num">survey</th><th class="num">error</th><th class="num">recovery</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>survey</strong></td><td class="num is-diagonal">0.628</td><td class="num">0.368</td><td class="num">0.004</td></tr>
+                <tr><td><strong>error</strong></td><td class="num">0.106</td><td class="num is-diagonal">0.764</td><td class="num">0.130</td></tr>
+                <tr><td><strong>recovery</strong></td><td class="num">0.067</td><td class="num is-flagged">0.318</td><td class="num is-diagonal">0.615</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">
+            Best three-class recovery model, second level, pooled over the five test folds (964 seconds, 24 participants).
+            Rows are normalized, so the diagonal is per-class recall.
+          </p>
+        </div>
+        <div class="column is-half">
+          <div class="table-container">
+            <table class="table is-fullwidth results-table">
+              <thead>
+                <tr><th>Binary recovery model</th><th class="num">Crosses</th><th class="num">Delay, median (IQR)</th><th class="num">Still error</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>F+A+P+G<sub>128</sub> (best)</td><td class="num">22 / 24</td><td class="num">5.0 s (3&ndash;6)</td><td class="num">47%</td></tr>
+                <tr><td>F+A+P+C (no embedding)</td><td class="num">20 / 24</td><td class="num">4.0 s (2&ndash;5)</td><td class="num">42%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">
+            &ldquo;Crosses&rdquo;: participants whose recovery probability stays above 0.5 for three consecutive seconds.
+            &ldquo;Still error&rdquo;: mean fraction of recovery-phase seconds classified as error.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout">
+        A robot that treats its own acknowledgment as the end of the breakdown would, on this evidence, be wrong for roughly
+        the first half of what follows it. Two practices follow: treat recovery as a detection target rather than an
+        assumption, and describe the user as a departure from themselves.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Limitations ============================== -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Scope and Limitations</h2>
+      <div class="content has-text-justified">
+        <ul>
+          <li><strong>One scenario.</strong> One robot, one scripted conversational failure repeated three times, in a
+            laboratory, with Wizard-of-Oz control. The failures were unconditional, so the data record how people respond to a
+            robot that keeps failing, not how effective their repair strategies are.</li>
+          <li><strong>24 participants.</strong> Five participants per test fold is low for reliable metric estimation, and
+            sessions are short. We expect the recovery pattern and the relative-feature principle to transfer to other
+            successive-failure settings, and the absolute numbers not to.</li>
+          <li><strong>The recovery phase is bounded by the experimenter.</strong> It ends when the researcher re-enters the
+            room, about ten seconds after the acknowledgment. Participants counted as never recovering may have run out of
+            recording.</li>
+          <li><strong>Fixed temporal structure.</strong> The protocol fixes the order and approximate timing of the phases, so
+            elapsed time is itself predictive of the labels. The controls show that stage information is carried by behavior
+            beyond session position, but the design cannot fully separate the two.</li>
+          <li><strong>Offline evaluation.</strong> Latency, streaming inference and the cost of the embedding API are untested,
+            and the pretrained encoder is a black box.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Related ============================== -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Related Work from Our Lab</h2>
+      <div class="content">
+        <ul>
+          <li><a href="https://doi.org/10.1109/HRI61500.2025.10974098" target="_blank">&ldquo;I&rsquo;m Done&rdquo;: Describing Human Reactions to Successive Robot Failure</a>. Liu, Parreira and Ju, HRI 2025. The study that produced this dataset.</li>
+          <li><a href="https://arxiv.org/abs/2510.09080" target="_blank">Training Models to Detect Successive Robot Errors from Human Reactions</a>. Liu, Parreira and Ju, 2025. Per-user models on the same recordings.</li>
+          <li><a href="https://irl.tech.cornell.edu/badrobots-feat-neckface/" target="_blank">&ldquo;Why the face?&rdquo;: Exploring Robot Error Detection Using Instrumented Observer Reactions</a>. Parreira et al., THRI 2026.</li>
+          <li><a href="https://arxiv.org/abs/2303.04835" target="_blank">The Bystander Affect Detection (BAD) Dataset for Failure Detection in HRI</a>. Bremers et al., IROS 2023.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== BibTeX ============================== -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+          <i class="fas fa-copy"></i>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-code"><code>@inproceedings{parreira2027successive,
+  title     = {When at First You Don't Succeed: Detecting Error, Stage, and Recovery in Successive Robot Failure},
+  author    = {Parreira, Maria Teresa and Liu, Shannon and Ju, Wendy},
+  booktitle = {Proceedings of the 2027 ACM/IEEE International Conference on Human-Robot Interaction},
+  series    = {HRI '27},
+  year      = {2027},
+  month     = mar,
+  location  = {Santa Clara, CA, USA},
+  publisher = {ACM},
+  address   = {New York, NY, USA},
+  isbn      = {979-8-4007-2893-8},
+  numpages  = {9},
+  doi       = {10.1145/3833868.3874422},
+  url       = {https://doi.org/10.1145/3833868.3874422}
+}</code></pre>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content has-text-centered">
+            <p>
+              <a href="https://irl.tech.cornell.edu/" target="_blank">Interaction Research Lab</a>, Cornell Tech
+            </p>
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>,
+              which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              It is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function copyBibTeX() {
+      const text = document.getElementById('bibtex-code').textContent;
+      const label = document.querySelector('.copy-bibtex-btn .copy-text');
+      navigator.clipboard.writeText(text).then(function () {
+        label.textContent = 'Copied';
+        setTimeout(function () { label.textContent = 'Copy'; }, 2000);
+      });
+    }
+
+    window.addEventListener('scroll', function () {
+      document.querySelector('.scroll-to-top').classList.toggle('visible', window.pageYOffset > 300);
+    });
+  </script>
+</body>
+</html>

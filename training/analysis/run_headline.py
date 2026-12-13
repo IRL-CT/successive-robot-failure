@@ -41,7 +41,7 @@ import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-V4 = os.path.normpath(os.path.join(HERE, "..", "temp_allscripts"))
+V4 = os.path.normpath(os.path.join(HERE, "..", "detection"))
 V5 = os.path.normpath(os.path.join(HERE, "..", "recovery"))
 COMMON = os.path.normpath(os.path.join(HERE, "..", "common"))
 

@@ -1,0 +1,197 @@
+/* Project-specific additions on top of the Academic Project Page Template (index.css). */
+
+:root {
+  --accent: #2563eb;
+  /* Interaction phases, as coloured in the paper's Figure 1. */
+  --phase-survey: #7c3aed;
+  --phase-e1: #1d4ed8;
+  --phase-e2: #c2710c;
+  --phase-e3: #dc2626;
+  --phase-recovery: #15803d;
+  --muted-row-bg: #f1f5f9;
+}
+
+.publication-title {
+  font-size: 2.4rem !important;
+}
+
+.publication-title .title-lead {
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.affiliations {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.figure-caption {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin-top: 0.9rem;
+  text-align: left;
+}
+
+.paper-figure {
+  margin: 0 auto 1rem;
+}
+
+.paper-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  background: #fff;
+}
+
+/* Video */
+.paper-video {
+  margin: 0 auto 1rem;
+}
+
+.paper-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  background: #000;
+}
+
+/* Interaction timeline */
+.phase-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.phase {
+  flex: 1 1 150px;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border-color);
+  border-top: 5px solid var(--phase-color);
+  border-radius: var(--border-radius);
+  background: var(--background-primary);
+  text-align: left;
+}
+
+.phase .phase-name {
+  font-weight: 700;
+  color: var(--phase-color);
+}
+
+.phase .phase-detail {
+  margin-top: 0.3rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.phase.is-survey   { --phase-color: var(--phase-survey); }
+.phase.is-e1       { --phase-color: var(--phase-e1); }
+.phase.is-e2       { --phase-color: var(--phase-e2); }
+.phase.is-e3       { --phase-color: var(--phase-e3); }
+.phase.is-recovery { --phase-color: var(--phase-recovery); }
+
+/* Headline numbers */
+.stat-tile {
+  height: 100%;
+  padding: 1.5rem 1.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background: var(--background-primary);
+  text-align: left;
+}
+
+.stat-tile .stat-value {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.stat-tile .stat-label {
+  margin-top: 0.4rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.stat-tile .stat-detail {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* Tables */
+.table-container {
+  margin-bottom: 1rem;
+}
+
+table.results-table {
+  width: 100%;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+table.results-table td.num,
+table.results-table th.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+table.results-table tr.group-header td {
+  background: var(--background-accent);
+  font-style: italic;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+table.results-table tr.muted-row td {
+  background: var(--muted-row-bg);
+  color: var(--text-secondary);
+}
+
+table.results-table .is-best {
+  font-weight: 700;
+}
+
+table.results-table td.is-diagonal {
+  font-weight: 700;
+  background: #e0ecff;
+}
+
+table.results-table td.is-flagged {
+  font-weight: 700;
+  background: #fde8e8;
+  color: #991b1b;
+}
+
+.table-note {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.callout {
+  border-left: 4px solid var(--accent);
+  background: var(--background-secondary);
+  padding: 1rem 1.25rem;
+  border-radius: 0 var(--border-radius) var(--border-radius) 0;
+  margin: 1.5rem 0;
+}
+
+.section-lead {
+  max-width: 820px;
+  margin: 0 auto 2rem;
+}
+
+@media screen and (max-width: 768px) {
+  .publication-title {
+    font-size: 1.7rem !important;
+  }
+  .stat-tile .stat-value {
+    font-size: 1.8rem;
+  }
+}

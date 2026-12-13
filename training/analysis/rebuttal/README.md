@@ -1,23 +1,20 @@
-# HRI'27 rebuttal runs (Oct 2026)
+# Control analyses for the HRI 2027 paper
 
-Every number quoted in the rebuttal is produced by a script in this repo and
-written here. Items refer to `HRI27_rebuttal_triage.xlsx`.
+Follow-up analyses run during the review of the [HRI 2027 paper](../../../HRI27/README.md): temporal controls for the relative features, the matched absolute-versus-relative comparison, the recovery-delay rule check, and the effect of SMOTE. Every number is produced by a script in this repository and written to this folder.
 
-| item | script | job | output |
-|---|---|---|---|
-| T2 temporal controls, T1 matched ladder, T11 seconds-based baseline, T10 relative 4x4 | `training/hierarchical_escalation/rebuttal_controls.py` | `rebuttal_controls.sub` (CPU, ~15 min) | `relative_controls.csv` |
-| T1 / T11 as-swept tables | `training/analysis/pull_v6_escalation_export.py` | login node, ~5 min | `v6_escalation_export.csv` (regenerated, not in git) |
-| T5 exact best recovery model, T10 absolute stage model, T3 SMOTE off (5 configs) | `training/analysis/run_headline.py --only 10..16` | `headline_rebuttal_A.sub`, `headline_rebuttal_B.sub` (CPU, 128 GB) | `headline_predictions_rebuttal_{A,B}.csv` (regenerated, not in git) |
-| T10 second-level 4x4 for the absolute model | `training/analysis/confusion_second_level.py` | login node | `confusion_stage_absolute.csv` |
-| T5 delay at k = 2, 3, 4 on the exact best model | `training/analysis/recovery_decay.py` (called by the report) | login node | `decay_best_exact_k{2,3,4}.csv` |
-| everything, as markdown | `training/analysis/rebuttal_report.py` | login node | `REBUTTAL_RESULTS.md` |
+| Analysis | Script | Output |
+|---|---|---|
+| Temporal controls (noise input, label shift, within-phase shuffle, unknown onset), matched block ladder, baseline-length sweep, pooled 4x4 confusion for the relative arm | [rebuttal_controls.py](../../hierarchical_escalation/rebuttal_controls.py) (CPU, about 15 minutes; job file `rebuttal_controls.sub`) | [relative_controls.csv](relative_controls.csv) |
+| Relative-arm sweep tables, as swept | [pull_v6_escalation_export.py](../pull_v6_escalation_export.py) | `v6_escalation_export.csv` (regenerated, not in git) |
+| Exact reruns of the best recovery and stage models with stored probabilities, and their SMOTE-off twins | [run_headline.py](../run_headline.py) `--only 10..16` (job files `headline_rebuttal_A.sub`, `headline_rebuttal_B.sub`) | `headline_predictions_rebuttal_{A,B}.csv` (regenerated, not in git) |
+| Second-level 4x4 confusion matrix for the absolute stage model | [confusion_second_level.py](../confusion_second_level.py) | [confusion_stage_absolute.csv](confusion_stage_absolute.csv) |
+| Recovery delay at k = 2, 3, 4 consecutive seconds on the best model | [recovery_decay.py](../recovery_decay.py) | `decay_best_exact_k{2,3,4}_trajectory.csv` (aggregate; per-participant tables are not in git) |
+| Everything above, as one markdown report | [rebuttal_report.py](../rebuttal_report.py) | `REBUTTAL_RESULTS.md` (regenerated, not in git) |
 
-Code changes made for the rebuttal, all additive (defaults reproduce the published pipeline):
+Code added for these analyses is additive, and the defaults reproduce the published pipeline:
 
-* `use_smote` config switch in `temp_allscripts/{rf,sgd}_model.py` and `recovery/{rf,sgd}_model.py`;
-* headline configs 10–16 in `run_headline.py` (exact reproductions of splendid-sweep-136 and
-  true-sweep-651, and their SMOTE-off twins);
-* new scripts listed above. Nothing in `escalation_linear.py`, `hier_data.py` or the published
-  registries was modified.
+- a `use_smote` config switch in `detection/{rf,sgd}_model.py` and `recovery/{rf,sgd}_model.py`;
+- headline configs 10-16 in `run_headline.py` (exact reproductions of the best recovery and absolute stage runs, and their SMOTE-off twins);
+- the scripts listed above. Nothing in `escalation_linear.py`, `hier_data.py` or the published registries was modified.
 
-Environment: `/share/ju/conda_virtualenvs/badidea` (the `badidea` conda env), as in every `.sub`.
+The job files are SLURM scripts; set `PYBIN` to your environment's Python interpreter.

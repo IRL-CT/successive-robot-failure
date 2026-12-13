@@ -2,8 +2,6 @@
 #SBATCH -J head_rebA
 #SBATCH -o training_outputs/head_rebA%j.out
 #SBATCH -e training_outputs/head_rebA%j.err
-#SBATCH --mail-type=FAIL
-#SBATCH --mail-user=mb2554@cornell.edu
 #SBATCH -N 1
 #SBATCH -n 4
 #SBATCH --mem=128gb
@@ -17,7 +15,7 @@
 #  12, 16 the same two with SMOTE off (T3)
 # Separate output registry so the published headline_predictions.csv is untouched.
 # Resumable: skips run_names already present in the --out file.
-PYBIN=/share/ju/conda_virtualenvs/badidea/bin/python3
+PYBIN=${PYBIN:-python3}   # point at your environment's interpreter
 export WANDB__SERVICE_WAIT=300
 cd "$SLURM_SUBMIT_DIR" || exit 1
 mkdir -p training_outputs rebuttal

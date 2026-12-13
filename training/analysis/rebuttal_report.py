@@ -374,7 +374,7 @@ def sec_T2(ctl, tri, verbatim):
 def sec_T3(regs, tri, verbatim):
     out = item_header("T3", tri, verbatim)
     out += ["### Facts about the pipeline (verified in code)", "",
-            "* Order of operations in every window-level script (`temp_allscripts/*_model.py`, `recovery/*_model.py`): "
+            "* Order of operations in every window-level script (`detection/*_model.py`, `recovery/*_model.py`): "
             "load 100 fps frames → sliding-window aggregation (`apply_windowing`) → participant-level split "
             "(`create_data_splits`) → SMOTE on the **training fold's window-level rows only** → fit. Validation "
             "and test rows are never resampled. SMOTE therefore interpolates between aggregated window vectors "
@@ -680,7 +680,7 @@ def sec_appendix(ctl):
             "cd training/analysis && python3 confusion_second_level.py --registry rebuttal/headline_predictions_rebuttal_A.csv \\",
             "    --run_id headline_11_stage_best_abs_exact --names survey,ErrorI,ErrorII,ErrorIII --out rebuttal/confusion_stage_absolute.csv",
             "cd training/analysis && python3 rebuttal_report.py [--verbatim --xlsx <triage.xlsx> --out <path>]",
-            "```", "Interpreter: `/share/ju/conda_virtualenvs/badidea/bin/python3` (conda env `badidea`).", ""]
+            "```", ""]
     return out
 
 

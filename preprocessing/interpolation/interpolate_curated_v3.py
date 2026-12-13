@@ -9,13 +9,16 @@ to match the audio frame rate from opensmile_interpolated.csv.
 - frame: kept as the audio frame index
 """
 
+import os
+
 import pandas as pd
 import numpy as np
 
-# ── paths ──────────────────────────────────────────────────────────────────────
-V3_PATH = '/home/sjl356/badrobotsIRL-2/preprocessing/curated_features/curated_features_dataset_v3.csv'
-OPENSMILE_INTERP_PATH = '/home/sjl356/badrobotsIRL-2/preprocessing/interpolation/opensmile_interpolated.csv'
-OUTPUT_PATH = '/home/sjl356/badrobotsIRL-2/preprocessing/interpolation/curated_features_v3_interpolated.csv'
+# ── paths (relative to the repository's preprocessing/ folder) ────────────────
+_PREPROCESSING = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+V3_PATH = os.path.join(_PREPROCESSING, 'curated_features', 'curated_features_dataset_v3.csv')
+OPENSMILE_INTERP_PATH = os.path.join(_PREPROCESSING, 'interpolation', 'opensmile_interpolated.csv')
+OUTPUT_PATH = os.path.join(_PREPROCESSING, 'interpolation', 'curated_features_v3_interpolated.csv')
 
 # ── audio columns present in v3 (match with opensmile_interpolated) ───────────
 AUDIO_COLS = [

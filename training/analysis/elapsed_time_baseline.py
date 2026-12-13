@@ -18,7 +18,7 @@ from sklearn.metrics import f1_score, roc_auc_score
 HERE = os.path.dirname(os.path.abspath(__file__))
 # These scripts live in training/analysis/, so the modules they need are SIBLINGS.
 # The original join produced training/analysis/../training/hierarchical_escalation.
-for _p in ("hierarchical_escalation", "recovery", "temp_allscripts", "common"):
+for _p in ("hierarchical_escalation", "recovery", "detection", "common"):
     sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..", _p)))
 import hier_data as H
 

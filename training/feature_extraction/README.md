@@ -1,7 +1,7 @@
 ## Brief Description of files
 
 ### Data
-In [this box folder](https://cornell.app.box.com/folder/311062381534).
+The study data are not distributed with this repository. See [data/README.md](../../data/README.md).
 
 ### Audio Processing
 

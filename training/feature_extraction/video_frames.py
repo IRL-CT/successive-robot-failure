@@ -2,7 +2,6 @@
 
 
 import sys
-sys.path.insert(0, '/home/mb2554/.local/lib/python3.8/site-packages')
 import os
 import ffmpeg
 

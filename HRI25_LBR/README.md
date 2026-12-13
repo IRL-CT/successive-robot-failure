@@ -1,34 +1,49 @@
 # "I'm Done": Describing Human Reactions to Successive Robot Failure
 
-Shannon Liu, Maria Teresa Parreira, Wendy Ju
+Shannon Liu, Maria Teresa Parreira, Wendy Ju.
+*2025 20th ACM/IEEE International Conference on Human-Robot Interaction (HRI), Late-Breaking Report, pp. 1458-1462.*
 
-<!-- Read paper [here](). -->
+[Paper (doi:10.1109/HRI61500.2025.10974098)](https://doi.org/10.1109/HRI61500.2025.10974098) · [Supplementary material](HRI25_LBR_BadRobotsIRL_supp.pdf)
 
 ## Overview
 
-This repository contains the code and data for a study exploring human responses to successive conversational errors made by robots.
+This study explores how people respond to successive conversational errors made by a robot, and how those responses change from one error to the next.
 
-Our study investigates these responses through a user study involving 26 participants, where we examine the behavioral and emotional shifts that occur when users interact with a robot named HelperBot that was wizarded to make successive conversational errors.
+In a user study with 26 participants, people interacted with HelperBot, a robot that was wizarded to make successive conversational errors. The robot failure (not understanding the participant) was verbalized as "Sorry, I do not understand" and occurred at least three times per interaction. The interaction ended with the robot saying "OK, I will call the researcher".
 
-When analyzing the human reactions to robot failures, a codebook was created to classify verbal and nonverbal reactions, and a statistical analysis was conducted to learn more about the relationship between facial, audio, and body pose features and HelperBot's successive error. More details elaborating on the [codebook](https://github.com/FAR-Lab/badrobotsIRL/tree/main/HRI25_LBR#codebook) and [statistical analysis](https://github.com/FAR-Lab/badrobotsIRL/tree/main/HRI25_LBR#statistical-analysis) can be found in [supplemental material](https://github.com/FAR-Lab/badrobotsIRL/blob/main/annotations/HRI25_LBR_BadRobotsIRL_supp.pdf) or below.
+To analyze the reactions, we built a codebook that classifies verbal and non-verbal reactions, and ran a statistical analysis of the relationship between facial, audio and body-pose features and HelperBot's successive errors.
 
-This work contributes valuable insights into improving human-robot communication, particularly in scenarios where robots make repeated errors, and has potential applications for building more resilient and adaptive robotic systems.
+The study produced the dataset used by the two later papers in this repository: [NERC 2025](../NERC25/README.md) (per-user models) and [HRI 2027](../HRI27/README.md) (cross-user models, error stage and recovery).
 
-### Codebook
+## Codebook
 
-The codebook for analyzing the video dataset of interactions between the participant and HelperBot during HelperBot's successive errors is found on page 2 of [supplemental material](https://github.com/FAR-Lab/badrobotsIRL/blob/main/annotations/HRI25_LBR_BadRobotsIRL_supp.pdf).
+The codebook for annotating the videos of participants interacting with HelperBot is on page 2 of the [supplementary material](HRI25_LBR_BadRobotsIRL_supp.pdf).
 
-The code used to plot annotations is found at [plot.ipynb](https://github.com/FAR-Lab/badrobotsIRL/blob/main/annotations/plot.ipynb).
+- Plotting code: [plot.ipynb](plot.ipynb), with the helper [sort_csv.py](sort_csv.py)
+- Plots: [plots/](plots/)
 
-The data used to plot the annotations is found in the [data subdirectory](https://github.com/FAR-Lab/badrobotsIRL/tree/main/annotations/data).
+The annotation tables that the notebook reads are participant data and are not included in this repository.
 
-The plots created are found in the [plots subdirectory](https://github.com/FAR-Lab/badrobotsIRL/tree/main/annotations/plots).
+| | |
+|---|---|
+| ![Annotation frequencies](plots/annotation_frequencies_wc.png) | ![Response times](plots/response_times_boxplot.png) |
 
-### Statistical Analysis
+## Statistical analysis
 
-A statistical analysis of the video dataset of interactions between the participant and HelperBot during HelperBot's successive errors is found on page 3 of [supplemental material](https://github.com/FAR-Lab/badrobotsIRL/blob/main/annotations/HRI25_LBR_BadRobotsIRL_supp.pdf).
+The statistical analysis of the video dataset is on page 3 of the [supplementary material](HRI25_LBR_BadRobotsIRL_supp.pdf).
 
-The code used for the analysis is found at [full_statsanalysis.ipynb](https://github.com/FAR-Lab/badrobotsIRL/blob/main/preprocessing/stats/full_statsanalysis.ipynb).
+- Analysis code: [preprocessing/stats/full_statsanalysis.ipynb](../preprocessing/stats/full_statsanalysis.ipynb)
+- Feature extraction (OpenFace, OpenPose, openSMILE) and labels: [preprocessing/README.md](../preprocessing/README.md)
 
-<!-- ### Reference / Bibtex -->
+## Citation
 
+```bibtex
+@inproceedings{liu2025imdone,
+  title     = {``I'm Done'': Describing Human Reactions to Successive Robot Failure},
+  author    = {Liu, Shannon and Parreira, Maria Teresa and Ju, Wendy},
+  booktitle = {2025 20th ACM/IEEE International Conference on Human-Robot Interaction (HRI)},
+  year      = {2025},
+  pages     = {1458--1462},
+  doi       = {10.1109/HRI61500.2025.10974098}
+}
+```
